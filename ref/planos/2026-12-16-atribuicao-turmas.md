@@ -192,7 +192,8 @@ devolve `atribuicao-2027`.
 - **Verificação:** portão verde; `--e2e atribuicao` (3 cenários) e `--e2e campanha` verdes; capturas conferidas.
 - **Desvios:** legenda Sede/DESC removida a pedido do usuário. Depois, a pedido, o cartão de Favoritos (`PrioritiesList`)
   também esconde as etiquetas de salas na atribuição (coberto no e2e do detalhe). Usuário decidiu publicar só com
-  Sede (Etapa 5 antes da 4); DESC entra depois na mesma campanha.
+  Sede (Etapa 5 antes da 4); DESC entra depois na mesma campanha. Após a 2.5.0, a pedido: etiqueta "N vagas" sai da
+  lista e do detalhe na atribuição; Favoritos mostra a `TabelaTurmas` no lugar dela (colunas compactas para caber no celular).
 - **Arquivos:** `src/components/TabelaTurmas.tsx`, `SchoolListCard.tsx`, `SchoolDetailModal.tsx`, `src/lib/{campanha,schoolTags}.ts`,
   `src/types/school.ts`, `api/_lib/campanhas.ts`, `e2e/atribuicao.spec.ts`, `e2e/fixtures/campanha.ts`.
 

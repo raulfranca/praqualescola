@@ -89,7 +89,8 @@ export function SchoolDetailModal({
           <LogIn className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
           <div className="flex-1">
             <p className="text-sm font-medium text-muted-foreground">{campanha.nome}</p>
-            <div className="mt-1">
+            {/* Na atribuição, a tabela já diz quais turmas há: a contagem de vagas sai. */}
+            {!(emAtribuicao(campanha) && school.turmas) && <div className="mt-1">
               {school.vacancies && school.vacancies > 0 ? (
                 <Badge className="bg-sucesso-bg text-sucesso-fg border-0 px-2.5 py-0.5 font-semibold">
                   {school.vacancies === 1 ? "1 vaga" : `${school.vacancies} vagas`}
@@ -99,7 +100,7 @@ export function SchoolDetailModal({
                   Sem vagas
                 </Badge>
               )}
-            </div>
+            </div>}
             {emAtribuicao(campanha) && school.turmas && <div className="mt-2">
                 <TabelaTurmas turmas={school.turmas} grande />
               </div>}

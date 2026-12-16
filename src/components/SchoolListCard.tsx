@@ -59,7 +59,8 @@ export function SchoolListCard({
             <span className="text-xs text-muted-foreground" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
               {campanha.nome}
             </span>
-            <span
+            {/* Na atribuição, a tabela abaixo já diz quais turmas há: a contagem de vagas sai. */}
+            {!(atribuicao && school.turmas) && <span
               className={cn(
                 "text-xs font-medium px-1.5 py-0.5 rounded flex-shrink-0",
                 school.vacancies && school.vacancies > 0 ? "bg-sucesso-bg text-sucesso-fg" : "bg-muted text-muted-foreground"
@@ -68,7 +69,7 @@ export function SchoolListCard({
               {school.vacancies && school.vacancies > 0
                 ? `${school.vacancies} ${school.vacancies === 1 ? "vaga" : "vagas"}`
                 : "Sem vagas"}
-            </span>
+            </span>}
           </div>
         )}
 

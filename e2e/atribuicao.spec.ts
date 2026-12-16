@@ -29,6 +29,7 @@ test("na lista, o cartão mostra as turmas com Sede e DESC e esconde as salas @a
   // Sede vem primeiro.
   await expect(tabela).toHaveText(/Pré 1 G\s*tarde\s*SEDE\s*1º ano A\s*manhã\s*DESC/);
   await expect(jonas.getByText("Berçário", { exact: true })).toHaveCount(0);
+  await expect(jonas.getByText("2 vagas")).toHaveCount(0);
 
   await expect(cartao(page, ABDIAS).getByText("Sem vagas")).toBeVisible();
   await expect(cartao(page, ABDIAS).getByTestId("tabela-turmas")).toHaveCount(0);
@@ -44,6 +45,9 @@ test.describe("no detalhe", () => {
       localStorage.setItem("school-favorites", JSON.stringify(ids));
     }, [JONAS]);
     await abrirAtribuicao(page, "/favoritos");
+    // Em Favoritos, a tabela de turmas ocupa o lugar da contagem de vagas.
+    await expect(page.getByTestId("tabela-turmas")).toContainText("Pré 1 G");
+    await expect(page.getByText("2 vagas")).toHaveCount(0);
     await page.getByText(nomeDe(JONAS)).click();
 
     const detalhe = page.getByRole("dialog");
@@ -53,6 +57,8 @@ test.describe("no detalhe", () => {
     await expect(tabela).toContainText("1º ano A");
     await expect(tabela).toContainText("manhã");
     await expect(detalhe.getByText("Salas", { exact: true })).toHaveCount(0);
+    // A tabela já diz quais turmas há: o detalhe não repete a contagem de vagas.
+    await expect(detalhe.getByText("2 vagas")).toHaveCount(0);
     // Nem o detalhe nem o cartão de Favoritos por trás mostram as etiquetas de salas.
     await expect(page.getByText("Berçário", { exact: true })).toHaveCount(0);
     await page.screenshot({ path: "test-results/atribuicao-detalhe.png" });

@@ -4,7 +4,13 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [2.5.0] - 2026-12-16 - Campanha de atribuição mostrando quais turmas cada escola oferece
+## [2.8.1] - 2026-12-16 - Campanha de atribuição: foco nas vagas
+
+### Alterado
+
+- Na atribuição de classes, a lista de escolas e os detalhes da escola deixam de mostrar a etiqueta com o número de vagas ("1 vaga", "2 vagas"), porque a tabela de turmas já mostra quais estão disponíveis. Em Favoritos, cada escola passa a mostrar a mesma tabela de turmas no lugar dessa etiqueta. Escola sem turma continua com "Sem vagas".
+
+## [2.8.0] - 2026-12-16 - Campanha de atribuição mostrando quais turmas cada escola oferece
 
 ### Adicionado
 
@@ -14,7 +20,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 - Durante a atribuição de classes, as etiquetas de salas da escola (Berçário, Pré 1 e 2 etc.) deixam de aparecer na lista de escolas, nos Favoritos e nos detalhes da escola, para não se confundirem com as turmas oferecidas. Na remoção, tudo continua como antes.
 
-## [2.4.0] - 2026-12-16 - Zoom inteligente etc
+## [2.7.0] - 2026-12-16 - Zoom inteligente etc
 
 ### Alterado
 

@@ -9,6 +9,7 @@ import { SeloDesativado } from "@/components/SeloDesativado";
 import { getSchoolLevelTags } from "@/lib/schoolTags";
 import { useCampaign } from "@/contexts/CampaignContext";
 import { emAtribuicao } from "@/lib/campanha";
+import { TabelaTurmas } from "@/components/TabelaTurmas";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -74,7 +75,12 @@ function SortableSchoolItem({
           {school.active === false && <div className="mb-2"><SeloDesativado /></div>}
 
           {/* Vacancy Badge - On its own line */}
-          {isCampaignActive && (
+          {/* Na atribuição, a tabela de turmas ocupa o lugar da contagem de vagas. */}
+          {atribuicao && school.turmas ? (
+            <div className="mb-2">
+              <TabelaTurmas turmas={school.turmas} />
+            </div>
+          ) : isCampaignActive && (
             <div className="mb-2">
               {school.vacancies && school.vacancies > 0 ? (
                 <Badge className="bg-sucesso-bg text-sucesso-fg border-0 px-2.5 py-0.5 text-xs font-semibold">

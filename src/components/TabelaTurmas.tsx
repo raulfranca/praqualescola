@@ -12,7 +12,8 @@ const COR_NIVEL = {
 /** Turmas da atribuição numa tabela compacta: ano e letra, período e o selo SEDE/DESC. Sede vem primeiro e em
  *  destaque. `grande` é a versão do detalhe da escola, com cabeçalho. */
 export function TabelaTurmas({ turmas, grande = false }: { turmas: Turma[]; grande?: boolean }) {
-  const linha = cn("grid items-center gap-x-2", grande ? "grid-cols-[16px_1fr_96px_52px]" : "grid-cols-[16px_1fr_84px_44px]");
+  // A versão compacta cabe no cartão de Favoritos de um celular (~200px de largura útil).
+  const linha = cn("grid items-center", grande ? "gap-x-2 grid-cols-[16px_1fr_96px_52px]" : "gap-x-1.5 grid-cols-[8px_1fr_60px_40px]");
   const icone = grande ? "w-4 h-4" : "w-3.5 h-3.5";
 
   return (
@@ -34,10 +35,10 @@ export function TabelaTurmas({ turmas, grande = false }: { turmas: Turma[]; gran
             className={cn(linha, grande ? "h-9 text-[13px]" : "h-6 text-xs")}
           >
             <span className={cn("w-2 h-2 rounded-full", COR_NIVEL[nivelDoAno(t.ano)])} aria-hidden />
-            <span className={sede ? "font-semibold text-foreground" : "font-medium text-muted-foreground"}>
+            <span className={cn("whitespace-nowrap", sede ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>
               {rotuloAno(t.ano)} {t.letra}
             </span>
-            <span className="flex items-center gap-1 text-muted-foreground">
+            <span className="flex items-center gap-1 whitespace-nowrap text-muted-foreground">
               {manha ? <Sun className={icone} aria-hidden /> : <Sunset className={icone} aria-hidden />}
               {manha ? "manhã" : "tarde"}
             </span>
