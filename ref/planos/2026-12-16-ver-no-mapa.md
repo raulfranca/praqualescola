@@ -1,6 +1,6 @@
 ---
 status: em_andamento
-revezamento: aguardando_usuario
+revezamento: continuar
 criado: 2026-12-16
 demanda: Botão "Ver no mapa" no detalhe da escola, endereço próprio por escola (?escola=) e prévia com o nome da escola no WhatsApp
 ---
@@ -44,13 +44,20 @@ demanda: Botão "Ver no mapa" no detalhe da escola, endereço próprio por escol
 
 ## ▶ Ponto de retomada
 
-- **Atualizado:** 2026-12-16 — Etapa 4 concluída
-- **Etapa 5 — Verificação no preview da Vercel** (`opus`) — não iniciada
-- **Próxima ação:** quando o usuário confirmar o push da branch `ver-no-mapa`, abrir a Etapa 5: linha de base com
-  `curl` no preview da `dev`, depois o preview da branch
+- **Atualizado:** 2026-12-16 — Etapa 5 aberta
+- **Etapa 5 — Verificação no preview da Vercel** (`opus`) — em andamento
+  - [x] 5.1 Linha de base: `curl` dos endereços no preview da `dev`
+  - [x] 5.2 Build do preview `ver-no-mapa` pronto, sem `proxy_runtime_mismatch` (middleware responde)
+  - [x] 5.3 Mesmos `curl` no preview da branch + `/?escola=` com UA do WhatsApp e navegador — tudo conforme; prévia
+    difere do estático só nas 5 metas; asset `index-DwcYgnZ5.js` em ambos
+  - [~] 5.4 Segundo push (commit do plano) e conferir que `/?escola=` aponta para os `assets/` novos
+  - [ ] 5.5 Abrir o link no Chrome e conferir o foco no mapa
+  - [ ] 5.6 Diário com a tabela; pedir ao usuário a conferência no WhatsApp
+- **Próxima ação:** push já feito (branch `ver-no-mapa`, commit `d017dd1`). Rodar 5.1 com `curl` em
+  `praqualescola-git-dev-raulcabrals-projects.vercel.app`; preview da branch: `praqualescola-git-ver-no-mapa-raulcabrals-projects.vercel.app`
 - **Tocados e não verificados:** nenhum (Etapas 2-4 verificadas localmente; roteamento da Vercel só verificável na Etapa 5; nada commitado)
 - **Em execução:** nenhum subagente
-- **Esperando o usuário:** ⛔ commit de tudo numa branch própria (ex.: `branch-open ver-no-mapa` + `git-com`, com push) — **não** `dev` nem `main` — ou autorizar o agente a fazer esse commit e push
+- **Esperando o usuário:** nada até o fim da Etapa 5 (aí: colar o link no WhatsApp e conferir a prévia)
 ## Progresso
 
 - [x] 1. Investigação de riscos — `opus` · ⛔ portão: só se o mecanismo da prévia mudar o que o usuário aprovou
