@@ -20,6 +20,9 @@ import { filtroVagasAtivo, temVaga } from "@/lib/campanha";
 import { usePWAInstallPrompt } from "@/hooks/usePWAInstallPrompt";
 import { School } from "@/types/school";
 
+/** Mesmo `<title>` de index.html */
+const TITULO_PADRAO = "Pra Qual Escola - Organize suas Prioridades";
+
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
@@ -61,6 +64,12 @@ const Index = () => {
       setSearchParams((p) => { p.delete("escola"); return p; }, { replace: true });
     }
   }, [codigoEmFoco, schools.length, escolaEmFoco, setSearchParams]);
+  // Link aberto de fora chega com o nome da escola no título da aba (prévia, api/_lib/previa.ts).
+  // Sem foco, e ao sair do mapa, o título volta ao padrão de index.html
+  useEffect(() => {
+    if (!codigoEmFoco) document.title = TITULO_PADRAO;
+    return () => { document.title = TITULO_PADRAO; };
+  }, [codigoEmFoco]);
   const { isActive: hasCampaign } = useCampaign();
   const { favorites, toggleFavorite } = useFavorites();
   const { homeLocation, setHome, clearHome, hasHome } = useHomeLocation();

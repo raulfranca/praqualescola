@@ -4,6 +4,12 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.10.2] - 2026-12-16 - Corrige o comportamento do título da aba
+
+### Corrigido
+
+- Quem abria o link de uma escola continuava vendo o nome dela no título da aba do navegador depois que ela saía do destaque. Agora o título volta ao padrão do app.
+
 ## [2.10.1] - 2026-12-16 - Corrige o comportamento do foco
 
 ### Alterado
