@@ -50,7 +50,11 @@ demanda: Botão "Ver no mapa" no detalhe da escola, endereço próprio por escol
   - [x] 5.2 Build do preview `ver-no-mapa` pronto, sem `proxy_runtime_mismatch` (middleware responde)
   - [x] 5.3 Mesmos `curl` no preview da branch + `/?escola=` com UA do WhatsApp e navegador — tudo conforme; prévia
     difere do estático só nas 5 metas; asset `index-DwcYgnZ5.js` em ambos
-  - [~] 5.4 Segundo push (commit do plano) e conferir que `/?escola=` aponta para os `assets/` novos
+  - [x] 5.4 (segundo push `670b684`: prévia segue o asset do deploy novo)
+  - Achado 5.5: preview da branch dá `RefererNotAllowedMapError` (chave do Maps não autoriza esse domínio; `/` puro
+    falha igual → não é o código). `/lista` direto abre o app; "Ver no mapa" leva a `/?escola=35073179`.
+    **Usuário pediu (2026-12-16): integrar na `dev` e verificar lá, comparando com a `main` (produção) como linha de base.**
+  - [~] 5.4b Segundo push (commit do plano) e conferir que `/?escola=` aponta para os `assets/` novos
   - [ ] 5.5 Abrir o link no Chrome e conferir o foco no mapa
   - [ ] 5.6 Diário com a tabela; pedir ao usuário a conferência no WhatsApp
 - **Próxima ação:** push já feito (branch `ver-no-mapa`, commit `d017dd1`). Rodar 5.1 com `curl` em
