@@ -4,6 +4,12 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.9.1] - 2026-12-16 - Marcador de vagas no canto inferior direito
+
+### Alterado
+
+- No mapa, a bolinha verde com o número de vagas passa para o canto inferior direito do marcador da escola, para não ficar por cima do nome da escola.
+
 ## [2.9.0] - 2026-12-16 - Atribuição: esquema provisório para acompanhar em tempo real
 
 ### Adicionado

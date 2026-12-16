@@ -50,7 +50,7 @@ function seloVagas(vagas: number, x: number, y: number): string {
 }
 
 /**
- * Monta o ícone de uma escola. `vagas` > 0 acrescenta o selo no canto superior direito; o ícone cresce por igual
+ * Monta o ícone de uma escola. `vagas` > 0 acrescenta o selo no canto inferior direito; o ícone cresce por igual
  * em todos os lados quando o selo não cabe, para o centro (âncora, clique e rótulo) continuar no meio.
  */
 export function montarIconeEscola(opcoes: {
@@ -70,7 +70,7 @@ export function montarIconeEscola(opcoes: {
   const base = favorito ? forma + 24 : forma + 16;
   const meio = base / 2;
 
-  // Selo: centro deslocado para cima e à direita, sobre a borda da forma.
+  // Selo: centro deslocado para baixo e à direita, sobre a borda da forma (longe do rótulo de nome, que fica acima).
   const raio = forma / 2;
   const desloc = raio * (favorito ? 0.6 : 0.75);
   // +1: metade do contorno branco de 2px
@@ -123,7 +123,7 @@ export function montarIconeEscola(opcoes: {
       </g>`;
   }
 
-  const selo = vagas > 0 ? seloVagas(vagas, centro + desloc, centro - desloc) : "";
+  const selo = vagas > 0 ? seloVagas(vagas, centro + desloc, centro + desloc) : "";
 
   const svg = `<svg width="${tamanho}" height="${tamanho}" xmlns="http://www.w3.org/2000/svg">
     <defs>${defs}</defs>${corpo}${selo}
