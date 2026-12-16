@@ -35,7 +35,7 @@ O endereço de casa sai do aparelho só para o servidor do app, que calcula as d
 
 - Mostra as escolas como marcadores no Google Maps; tocar num marcador abre o detalhe da escola.
 - Busca por nome, endereço ou bairro, sem diferenciar acentos.
-- **Escola em foco:** cada escola tem endereço próprio, `/?escola=<código INEP>`. Aberto (por link ou pelo botão "Ver no mapa" do detalhe), o mapa vem centrado na escola, aproximado, e não se reenquadra sozinho. O pino dela aparece mesmo que os filtros a escondam, igual aos demais (o aviso de filtros soma "+ 1"). O foco acaba ao escolher outra escola, mudar a busca ou mudar os filtros; o código sai do endereço. Código inexistente abre o mapa normal.
+- **Escola em foco:** cada escola tem endereço próprio, `/?escola=<código INEP>`. Aberto (por link ou pelo botão "Ver no mapa" do detalhe), o mapa vem centrado na escola, aproximado, e não se reenquadra sozinho. O pino dela aparece mesmo que os filtros a escondam, igual aos demais (o aviso de filtros soma "+ 1"). O foco acaba ao escolher outra escola, mudar a busca, mudar os filtros ou quando o professor move o mapa e a escola sai da área visível (afastar o zoom com a escola ainda na tela não encerra); o código sai do endereço. Código inexistente abre o mapa normal.
 - **Prévia do link:** colado no WhatsApp ou nas redes, o endereço da escola mostra o nome dela como título.
 
 ### 3.3 Minha Casa e distâncias

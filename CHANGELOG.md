@@ -4,6 +4,16 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.10.1] - 2026-12-16 - Corrige o comportamento do foco
+
+### Alterado
+
+- Quando o professor leva o mapa para longe da escola em destaque, a ponto de ela sair da tela, o endereço deixa de apontar para essa escola. Enquanto ela continua visível, mesmo com o zoom afastado, o destaque se mantém.
+
+### Corrigido
+
+- Com uma escola em destaque no mapa, depois de o professor afastar o zoom ou arrastar o mapa, o app às vezes puxava a visão de volta para a escola sozinho. Agora o mapa fica onde o professor deixou.
+
 ## [2.10.0] - 2026-12-16 - Cada escola uma URL. Botão "Ver no mapa"
 
 ### Adicionado

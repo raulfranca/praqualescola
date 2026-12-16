@@ -360,6 +360,7 @@ const Index = () => {
               homeLocation={homeLocation}
               isActive={true}
               escolaEmFoco={escolaEmFoco}
+              onFocoForaDoEnquadramento={encerrarFoco}
             />
           </div>
 

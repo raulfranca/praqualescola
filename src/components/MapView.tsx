@@ -35,6 +35,8 @@ interface MapViewProps {
   isActive?: boolean; // Whether the map tab is currently active
   /** Escola aberta por "Ver no mapa" ou por `/?escola=`: enquadrada, sem abrir o detalhe */
   escolaEmFoco?: School | null;
+  /** O professor moveu o mapa e a escola em foco ficou fora da área visível: o foco acaba */
+  onFocoForaDoEnquadramento?: () => void;
 }
 
 // Default to Pindamonhangaba center
@@ -72,7 +74,7 @@ const mapOptions = {
   ],
 };
 
-export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, onSchoolClick, retomarEnquadramento, homeLocation, isActive = true, escolaEmFoco = null }: MapViewProps) {
+export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, onSchoolClick, retomarEnquadramento, homeLocation, isActive = true, escolaEmFoco = null, onFocoForaDoEnquadramento }: MapViewProps) {
   const [currentZoom, setCurrentZoom] = useState(13);
   const mapRef = useRef<google.maps.Map | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -84,6 +86,11 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
   // Enquanto há escola em foco, o enquadramento automático não roda (nem os timers já agendados)
   const focoRef = useRef<School | null>(escolaEmFoco);
   focoRef.current = escolaEmFoco;
+  const onFocoForaRef = useRef(onFocoForaDoEnquadramento);
+  onFocoForaRef.current = onFocoForaDoEnquadramento;
+  // Houve gesto do professor desde a última parada do mapa: só então a saída da escola da tela encerra o foco
+  // (movimentos do próprio app, como o enquadramento de um foco novo, não contam)
+  const gestoDesdeUltimaParadaRef = useRef(false);
   // O mapa só aceita panTo depois do onLoad; o foco pode chegar antes
   const [mapaPronto, setMapaPronto] = useState(false);
 
@@ -124,14 +131,18 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
     mapRef.current.setZoom(Math.max(mapRef.current.getZoom() ?? 0, 16));
   }, [selectedSchool]);
 
-  // Escola em foco ("Ver no mapa" ou link `/?escola=`): mesmo enquadramento do detalhe
+  // Escola em foco ("Ver no mapa" ou link `/?escola=`): mesmo enquadramento do detalhe.
+  // Depende só do código: a lista de escolas é recriada quando a campanha muda (vagas), e isso
+  // não pode puxar o mapa de volta depois que o professor já saiu dali.
+  const codigoEmFoco = escolaEmFoco?.id ?? null;
   useEffect(() => {
-    if (!escolaEmFoco || !mapaPronto || !mapRef.current) return;
+    const escola = focoRef.current;
+    if (!escola || !mapaPronto || !mapRef.current) return;
     enquadramentoManualRef.current = true;
     if (fitBoundsTimeoutRef.current) clearTimeout(fitBoundsTimeoutRef.current);
-    mapRef.current.panTo({ lat: escolaEmFoco.lat, lng: escolaEmFoco.lng });
+    mapRef.current.panTo({ lat: escola.lat, lng: escola.lng });
     mapRef.current.setZoom(Math.max(mapRef.current.getZoom() ?? 0, 16));
-  }, [escolaEmFoco, mapaPronto]);
+  }, [codigoEmFoco, mapaPronto]);
 
   // Create stable school IDs string for comparison
   const schoolIdsString = useMemo(() => {
@@ -219,7 +230,19 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
   // do enquadramento automático. Eventos do DOM, que fitBounds/setZoom do código não disparam.
   const marcarEnquadramentoManual = useCallback(() => {
     enquadramentoManualRef.current = true;
+    gestoDesdeUltimaParadaRef.current = true;
     if (fitBoundsTimeoutRef.current) clearTimeout(fitBoundsTimeoutRef.current);
+  }, []);
+
+  // Mapa parou depois de um gesto: se a escola em foco saiu da área visível, o foco acaba
+  const aoPararMapa = useCallback(() => {
+    if (!gestoDesdeUltimaParadaRef.current) return;
+    gestoDesdeUltimaParadaRef.current = false;
+    const escola = focoRef.current;
+    const area = mapRef.current?.getBounds();
+    if (escola && area && !area.contains({ lat: escola.lat, lng: escola.lng })) {
+      onFocoForaRef.current?.();
+    }
   }, []);
 
   // Determine school category
@@ -280,6 +303,7 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
         }
       }}
       onDragStart={marcarEnquadramentoManual}
+      onIdle={aoPararMapa}
     >
           {isLoaded && schools.map((school) => {
             if (!school.lat || !school.lng) return null;
