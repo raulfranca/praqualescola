@@ -1,6 +1,8 @@
 import { Star, MapPin, Clock } from "lucide-react";
 import { School } from "@/types/school";
 import { getSchoolLevelTags } from "@/lib/schoolTags";
+import { emAtribuicao } from "@/lib/campanha";
+import { TabelaTurmas } from "@/components/TabelaTurmas";
 import { useCampaign } from "@/contexts/CampaignContext";
 import { cn } from "@/lib/utils";
 import { SeloDesativado } from "@/components/SeloDesativado";
@@ -23,7 +25,9 @@ export function SchoolListCard({
   hasHomeLocation,
 }: SchoolListCardProps) {
   const { campanha } = useCampaign();
-  const levelTags = getSchoolLevelTags(school);
+  const atribuicao = emAtribuicao(campanha);
+  // Na atribuição, as etiquetas de salas somem para não se confundirem com as turmas oferecidas.
+  const levelTags = atribuicao ? [] : getSchoolLevelTags(school);
 
   const handleStarClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -65,6 +69,12 @@ export function SchoolListCard({
                 ? `${school.vacancies} ${school.vacancies === 1 ? "vaga" : "vagas"}`
                 : "Sem vagas"}
             </span>
+          </div>
+        )}
+
+        {atribuicao && school.turmas && (
+          <div className="mt-1">
+            <TabelaTurmas turmas={school.turmas} />
           </div>
         )}
 

@@ -15,9 +15,29 @@ export const CAMPANHA_EXEMPLO: CampanhaNoAr = {
   total_vagas: 3,
 };
 
+// Atribuição de exemplo: Jonas Abib oferece uma turma Sede e uma DESC; Aníbal, uma Sede; Abdias, nenhuma.
+export const CAMPANHA_ATRIBUICAO: CampanhaNoAr = {
+  id: "00000000-0000-4000-8000-000000000002",
+  nome: "Atribuição de classes 2027",
+  descricao: "Turmas oferecidas na atribuição de classes de 16/12/2026.",
+  inicio: "2026-12-16T09:00:00Z",
+  fim: "2026-12-16T21:00:00Z",
+  fonte: "Ata de fixação de sede, 3ª fase, 16/12/2026",
+  vagas: { "35010839": 2, "35191644": 1 },
+  turmas: {
+    "35010839": [
+      { ano: "ano1", letra: "A", periodo: "manha", tipo: "desc" },
+      { ano: "pre1", letra: "G", periodo: "tarde", tipo: "sede" },
+    ],
+    "35191644": [{ ano: "pre2", letra: "C", periodo: "tarde", tipo: "sede" }],
+  },
+  escolas_com_vaga: 2,
+  total_vagas: 3,
+};
+
 /** O professor já fechou o aviso de abertura desta campanha numa visita anterior. */
-export const avisoJaVisto = (page: Page) =>
-  page.addInitScript((id) => localStorage.setItem(`dismissed_campaign_${id}`, "true"), CAMPANHA_EXEMPLO.id);
+export const avisoJaVisto = (page: Page, id = CAMPANHA_EXEMPLO.id) =>
+  page.addInitScript((id) => localStorage.setItem(`dismissed_campaign_${id}`, "true"), id);
 
 /** Finge o app instalado na tela inicial (iOS: `navigator.standalone`). */
 export const comAppInstalado = (page: Page) =>

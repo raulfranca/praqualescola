@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { School } from "@/types/school";
+import type { AnoTurma, School, Turma } from "@/types/school";
+import { nivelDoAno, ordenarTurmas, rotuloAno } from "./schoolTags";
 import {
   aplicarVagas,
   dataHoraCurta,
   deCampoBrasilia,
+  emAtribuicao,
   filtroVagasAtivo,
   fimCurto,
   fimPorExtenso,
@@ -64,6 +66,34 @@ describe("aplicarVagas", () => {
   it("sem campanha, nenhuma escola fica com vagas (nem as que tinham)", () => {
     const r = aplicarVagas([escola("111", { vacancies: 5 })], null);
     expect("vacancies" in r[0]).toBe(false);
+  });
+
+  it("na atribuição, põe as turmas nas escolas que têm", () => {
+    const t1 = { ano: "pre1", letra: "G", periodo: "tarde", tipo: "sede" } as const;
+    const atrib: CampanhaNoAr = { ...campanha, vagas: { "111": 1 }, turmas: { "111": [t1] } };
+    const r = aplicarVagas([escola("111"), escola("222", { turmas: [t1] })], atrib);
+    expect(r[0].turmas).toEqual([t1]);
+    expect("turmas" in r[1]).toBe(false);
+    expect(emAtribuicao(atrib)).toBe(true);
+    expect(emAtribuicao({ ...campanha, turmas: {} })).toBe(false);
+    expect(emAtribuicao(campanha)).toBe(false);
+    expect(emAtribuicao(null)).toBe(false);
+  });
+});
+
+describe("rótulos e ordem das turmas", () => {
+  it("rótulos do app", () => {
+    expect(rotuloAno("pre1")).toBe("Pré 1");
+    expect(rotuloAno("ano3")).toBe("3º ano");
+    expect(rotuloAno("bercario")).toBe("Berçário");
+    expect(nivelDoAno("infantil2")).toBe("creche");
+    expect(nivelDoAno("pre2")).toBe("pre");
+    expect(nivelDoAno("ano5")).toBe("fundamental");
+  });
+  it("Sede primeiro, depois ano e letra", () => {
+    const t = (ano: AnoTurma, letra: string, tipo: "sede" | "desc"): Turma => ({ ano, letra, periodo: "manha", tipo });
+    const r = ordenarTurmas([t("ano1", "A", "desc"), t("ano3", "B", "sede"), t("pre1", "C", "sede"), t("pre1", "A", "sede")]);
+    expect(r.map((x) => `${x.ano}${x.letra}`)).toEqual(["pre1A", "pre1C", "ano3B", "ano1A"]);
   });
 });
 

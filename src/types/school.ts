@@ -1,3 +1,24 @@
+/** Ano de uma turma: mesmas chaves das salas da escola. */
+export type AnoTurma =
+  | "bercario"
+  | "infantil1"
+  | "infantil2"
+  | "pre1"
+  | "pre2"
+  | "ano1"
+  | "ano2"
+  | "ano3"
+  | "ano4"
+  | "ano5";
+
+/** Turma oferecida numa campanha de atribuição. Sede: quem escolhe fixa sede na escola; DESC: substituição. */
+export interface Turma {
+  ano: AnoTurma;
+  letra: string;
+  periodo: "manha" | "tarde";
+  tipo: "sede" | "desc";
+}
+
 export interface School {
   id: string;
   type: string;
@@ -23,6 +44,8 @@ export interface School {
   ano4?: number;
   ano5?: number;
   vacancies?: number;
+  /** Turmas oferecidas na campanha de atribuição no ar (só as escolas que têm). */
+  turmas?: Turma[];
   durationInMinutes?: number;
   /** Escola em funcionamento no cadastro da SME (o CAIC está inativo). */
   active?: boolean;

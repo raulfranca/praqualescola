@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { SeloDesativado } from "@/components/SeloDesativado";
 import { getSchoolLevelTags } from "@/lib/schoolTags";
 import { useCampaign } from "@/contexts/CampaignContext";
+import { emAtribuicao } from "@/lib/campanha";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -37,6 +38,7 @@ function SortableSchoolItem({
 }) {
   // Distância já calculada para a casa atual; a lista de prioridades nunca chama o Google.
   const distanceInfo = homeLocation ? distanciaSalva(school.id) : null;
+  const atribuicao = emAtribuicao(useCampaign().campanha);
   const {
     attributes,
     listeners,
@@ -86,9 +88,9 @@ function SortableSchoolItem({
             </div>
           )}
 
-          {/* Tags de Níveis */}
+          {/* Tags de Níveis (somem na atribuição, para não se confundirem com as turmas oferecidas) */}
           {(() => {
-          const levelTags = getSchoolLevelTags(school);
+          const levelTags = atribuicao ? [] : getSchoolLevelTags(school);
           return levelTags.length > 0 && <div className="flex flex-wrap gap-1.5 mb-2">
                 {levelTags.map((tag, index) => <Badge key={index} className={`${tag.className} border-0 px-2.5 py-0.5 text-xs font-medium`}>
                     {tag.label}

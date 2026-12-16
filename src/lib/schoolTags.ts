@@ -1,4 +1,35 @@
-import { School } from "@/types/school";
+import type { AnoTurma, School, Turma } from "@/types/school";
+
+/** Ordem e rótulo de cada ano, os mesmos das etiquetas de salas. */
+const ANOS: Record<AnoTurma, { rotulo: string; nivel: "creche" | "pre" | "fundamental" }> = {
+  bercario: { rotulo: "Berçário", nivel: "creche" },
+  infantil1: { rotulo: "Inf. 1", nivel: "creche" },
+  infantil2: { rotulo: "Inf. 2", nivel: "creche" },
+  pre1: { rotulo: "Pré 1", nivel: "pre" },
+  pre2: { rotulo: "Pré 2", nivel: "pre" },
+  ano1: { rotulo: "1º ano", nivel: "fundamental" },
+  ano2: { rotulo: "2º ano", nivel: "fundamental" },
+  ano3: { rotulo: "3º ano", nivel: "fundamental" },
+  ano4: { rotulo: "4º ano", nivel: "fundamental" },
+  ano5: { rotulo: "5º ano", nivel: "fundamental" },
+};
+const ORDEM_ANOS = Object.keys(ANOS);
+
+/** "Pré 1", "3º ano"… Chave desconhecida aparece como veio. */
+export const rotuloAno = (ano: string): string => ANOS[ano as AnoTurma]?.rotulo ?? ano;
+
+/** Nível do ano, para a cor (`--nivel-*`). */
+export const nivelDoAno = (ano: string): "creche" | "pre" | "fundamental" =>
+  ANOS[ano as AnoTurma]?.nivel ?? "fundamental";
+
+/** Sede primeiro; depois ano (Berçário → 5º) e letra. */
+export const ordenarTurmas = (turmas: Turma[]): Turma[] =>
+  [...turmas].sort(
+    (a, b) =>
+      (a.tipo === "sede" ? 0 : 1) - (b.tipo === "sede" ? 0 : 1) ||
+      ORDEM_ANOS.indexOf(a.ano) - ORDEM_ANOS.indexOf(b.ano) ||
+      a.letra.localeCompare(b.letra),
+  );
 
 export interface SchoolTag {
   label: string;

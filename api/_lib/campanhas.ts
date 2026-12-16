@@ -1,7 +1,16 @@
 // Campanhas (remoção, atribuição) gravadas em `praqualescola.campanhas`. Lógica pura, sem rede:
 // estado de cada campanha para o painel e validação do que o painel pode editar.
 
-/** A campanha no ar, como `pqe_campanha_no_ar()` devolve. `vagas` traz só as escolas com vaga (> 0). */
+/** Turma oferecida numa atribuição (ver `db/migrations/20261216_pqe_campanha_turmas.sql`). */
+export interface Turma {
+  ano: string;
+  letra: string;
+  periodo: "manha" | "tarde";
+  tipo: "sede" | "desc";
+}
+
+/** A campanha no ar, como `pqe_campanha_no_ar()` devolve. `vagas` traz só as escolas com vaga (> 0);
+ *  `turmas`, só na atribuição, as turmas de cada escola (vazio na remoção). */
 export interface CampanhaNoAr {
   id: string;
   nome: string;
@@ -10,6 +19,7 @@ export interface CampanhaNoAr {
   fim: string;
   fonte: string | null;
   vagas: Record<string, number>;
+  turmas?: Record<string, Turma[]>;
   escolas_com_vaga: number;
   total_vagas: number;
 }

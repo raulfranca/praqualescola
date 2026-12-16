@@ -4,6 +4,16 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.5.0] - 2026-12-16 - Campanha de atribuição mostrando quais turmas cada escola oferece
+
+### Adicionado
+
+- Na atribuição de classes, cada escola mostra quais turmas oferece, e não só quantas vagas tem: o ano e a letra (por exemplo, "Pré 1 G"), o período (manhã ou tarde) e se a turma é de Sede (quem escolhe fixa sede na escola) ou DESC (substituição em sala de titular afastado). As turmas de Sede aparecem primeiro e com destaque. A tabela aparece no cartão da lista de escolas e nos detalhes da escola.
+
+### Alterado
+
+- Durante a atribuição de classes, as etiquetas de salas da escola (Berçário, Pré 1 e 2 etc.) deixam de aparecer na lista de escolas, nos Favoritos e nos detalhes da escola, para não se confundirem com as turmas oferecidas. Na remoção, tudo continua como antes.
+
 ## [2.4.0] - 2026-12-16 - Zoom inteligente etc
 
 ### Alterado

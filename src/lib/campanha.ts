@@ -1,8 +1,8 @@
 // Campanha no ar (remoção, atribuição), lida de `/api/campanha`. Lógica pura, sem rede nem React.
-import type { School } from "@/types/school";
+import type { School, Turma } from "@/types/school";
 
 /** O que `/api/campanha` devolve (espelha `CampanhaNoAr` de `api/_lib/campanhas.ts`).
- *  `vagas` traz só as escolas com vaga (> 0), pelo código INEP. */
+ *  `vagas` traz só as escolas com vaga (> 0), pelo código INEP. `turmas` só vem preenchido na atribuição. */
 export interface CampanhaNoAr {
   id: string;
   nome: string;
@@ -11,6 +11,7 @@ export interface CampanhaNoAr {
   fim: string;
   fonte: string | null;
   vagas: Record<string, number>;
+  turmas?: Record<string, Turma[]>;
   escolas_com_vaga: number;
   total_vagas: number;
 }
@@ -23,12 +24,22 @@ export function lerCampanha(corpo: unknown): CampanhaNoAr | null {
   return c as CampanhaNoAr;
 }
 
-/** Preenche `vacancies` só nas escolas cujo INEP está na campanha; sem campanha, nenhuma escola tem `vacancies`. */
+/** Atribuição = campanha que diz quais turmas cada escola oferece (na remoção, `turmas` vem vazio). */
+export const emAtribuicao = (campanha: CampanhaNoAr | null): boolean =>
+  !!campanha?.turmas && Object.keys(campanha.turmas).length > 0;
+
+/** Preenche `vacancies` (e `turmas`, na atribuição) só nas escolas cujo INEP está na campanha; sem campanha,
+ *  nenhuma escola tem `vacancies` nem `turmas`. */
 export function aplicarVagas(escolas: School[], campanha: CampanhaNoAr | null): School[] {
   return escolas.map((e) => {
-    const { vacancies: _antigo, ...resto } = e;
+    const { vacancies: _antigo, turmas: _antigas, ...resto } = e;
     const vagas = campanha?.vagas[e.id];
-    return vagas === undefined ? resto : { ...resto, vacancies: vagas };
+    const turmas = campanha?.turmas?.[e.id];
+    return {
+      ...resto,
+      ...(vagas === undefined ? {} : { vacancies: vagas }),
+      ...(turmas?.length ? { turmas } : {}),
+    };
   });
 }
 
