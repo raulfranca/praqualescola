@@ -4,6 +4,17 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.10.0] - 2026-12-16 - Cada escola uma URL. Botão "Ver no mapa"
+
+### Adicionado
+
+- Botão "Ver no mapa" nos detalhes da escola, entre "Adicionar aos Favoritos" e "Como Chegar?": leva ao mapa já aproximado na escola. Funciona a partir do mapa, da Lista e dos Favoritos.
+- Cada escola ganhou um endereço próprio, que pode ser enviado a colegas: quem abre o link cai no mapa com a escola em destaque, mesmo que os filtros a escondessem (o aviso de filtros mostra "+ 1"). Ao colar o link no WhatsApp ou nas redes, a prévia mostra o nome e o bairro da escola.
+
+### Corrigido
+
+- Abrir diretamente os endereços da Lista e dos Favoritos (por favorito do navegador ou link enviado) dava "página não encontrada" para quem ainda não tinha o app instalado. Agora abrem normalmente.
+
 ## [2.9.1] - 2026-12-16 - Marcador de vagas no canto inferior direito
 
 ### Alterado

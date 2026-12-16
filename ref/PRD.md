@@ -35,6 +35,8 @@ O endereço de casa sai do aparelho só para o servidor do app, que calcula as d
 
 - Mostra as escolas como marcadores no Google Maps; tocar num marcador abre o detalhe da escola.
 - Busca por nome, endereço ou bairro, sem diferenciar acentos.
+- **Escola em foco:** cada escola tem endereço próprio, `/?escola=<código INEP>`. Aberto (por link ou pelo botão "Ver no mapa" do detalhe), o mapa vem centrado na escola, aproximado, e não se reenquadra sozinho. O pino dela aparece mesmo que os filtros a escondam, igual aos demais (o aviso de filtros soma "+ 1"). O foco acaba ao escolher outra escola, mudar a busca ou mudar os filtros; o código sai do endereço. Código inexistente abre o mapa normal.
+- **Prévia do link:** colado no WhatsApp ou nas redes, o endereço da escola mostra o nome dela como título.
 
 ### 3.3 Minha Casa e distâncias
 
@@ -57,7 +59,7 @@ O endereço de casa sai do aparelho só para o servidor do app, que calcula as d
 - Gestão: prefeitura ou terceirizada.
 - Distância máxima ou tempo máximo (escolhe-se a métrica), com histograma da distribuição (barras dentro do limite destacadas) e quantas escolas ficam dentro do limite. Só aparece depois de calcular distâncias.
 - "Só escolas com vagas", num cartão com o nome do processo e quantas escolas têm vaga, quando há campanha no ar (seção 3.7).
-- Os filtros valem para mapa e lista e duram a sessão do navegador; uma sessão nova volta ao padrão (tudo marcado, sem limite de distância). Um aviso discreto indica quando há filtro ativo.
+- Os filtros valem para mapa e lista e duram a sessão do navegador; uma sessão nova volta ao padrão (tudo marcado, sem limite de distância). Um aviso discreto indica quando há filtro ativo ("Exibindo N escolas filtradas", com "+ 1" quando a escola em foco aparece fora dos filtros, 3.2).
 
 ### 3.5 Lista (`/lista`)
 
@@ -83,6 +85,7 @@ O endereço de casa sai do aparelho só para o servidor do app, que calcula as d
 ### 3.8 Detalhe da escola
 
 - Dados completos, etiquetas de nível, vagas (em campanha), distância e tempo (se calculados), botão de favoritar.
+- Botões, nesta ordem e em todas as telas (mapa, Lista, Favoritos): favoritar, **"Ver no mapa"** e "Como Chegar?". "Ver no mapa" fecha o detalhe e abre o mapa com a escola em foco (3.2); some, como "Como Chegar?", em escola sem coordenada.
 - **"Como Chegar?"**: no celular abre o seletor de apps de navegação (Maps, Waze, Uber...) pelas coordenadas; no computador abre o Google Maps.
 
 ### 3.9 PWA, atualização e manutenção

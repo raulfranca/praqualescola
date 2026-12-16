@@ -1,5 +1,5 @@
 ---
-status: em_andamento
+status: concluido
 revezamento: continuar
 criado: 2026-12-16
 demanda: Botão "Ver no mapa" no detalhe da escola, endereço próprio por escola (?escola=) e prévia com o nome da escola no WhatsApp
@@ -44,31 +44,18 @@ demanda: Botão "Ver no mapa" no detalhe da escola, endereço próprio por escol
 
 ## ▶ Ponto de retomada
 
-- **Atualizado:** 2026-12-16 — Etapa 5 aberta
-- **Etapa 5 — Verificação no preview da Vercel** (`opus`) — em andamento
-  - [x] 5.1 Linha de base: `curl` dos endereços no preview da `dev`
-  - [x] 5.2 Build do preview `ver-no-mapa` pronto, sem `proxy_runtime_mismatch` (middleware responde)
-  - [x] 5.3 Mesmos `curl` no preview da branch + `/?escola=` com UA do WhatsApp e navegador — tudo conforme; prévia
-    difere do estático só nas 5 metas; asset `index-DwcYgnZ5.js` em ambos
-  - [x] 5.4 (segundo push `670b684`: prévia segue o asset do deploy novo)
-  - Achado 5.5: preview da branch dá `RefererNotAllowedMapError` (chave do Maps não autoriza esse domínio; `/` puro
-    falha igual → não é o código). `/lista` direto abre o app; "Ver no mapa" leva a `/?escola=35073179`.
-    **Usuário pediu (2026-12-16): integrar na `dev` e verificar lá, comparando com a `main` (produção) como linha de base.**
-  - [~] 5.4b Segundo push (commit do plano) e conferir que `/?escola=` aponta para os `assets/` novos
-  - [ ] 5.5 Abrir o link no Chrome e conferir o foco no mapa
-  - [ ] 5.6 Diário com a tabela; pedir ao usuário a conferência no WhatsApp
-- **Próxima ação:** push já feito (branch `ver-no-mapa`, commit `d017dd1`). Rodar 5.1 com `curl` em
-  `praqualescola-git-dev-raulcabrals-projects.vercel.app`; preview da branch: `praqualescola-git-ver-no-mapa-raulcabrals-projects.vercel.app`
-- **Tocados e não verificados:** nenhum (Etapas 2-4 verificadas localmente; roteamento da Vercel só verificável na Etapa 5; nada commitado)
+- **Atualizado:** 2026-12-16 — plano concluído
+- **Próxima ação:** nenhuma
+- **Tocados e não verificados:** nada
 - **Em execução:** nenhum subagente
-- **Esperando o usuário:** nada até o fim da Etapa 5 (aí: colar o link no WhatsApp e conferir a prévia)
+- **Esperando o usuário:** nada
 ## Progresso
 
 - [x] 1. Investigação de riscos — `opus` · ⛔ portão: só se o mecanismo da prévia mudar o que o usuário aprovou
 - [x] 2. Botão "Ver no mapa" e foco no mapa por `?escola=` — `opus` *(depende de 1)*
 - [x] 3. Pino forçado, aviso "+1" e fim do foco — `opus` *(depende de 2)*
 - [x] 4. Função de prévia com o nome da escola — `opus` *(depende de 1; paralelo com 2 e 3)*
-- [ ] 5. Verificação no preview da Vercel — `opus` *(depende de 3 e 4)* · ⛔ portão: push da branch e conferência da prévia no WhatsApp
+- [x] 5. Verificação no preview da Vercel — `opus` *(depende de 3 e 4)* · ⛔ portão: push da branch e conferência da prévia no WhatsApp
 
 ## Etapas
 
@@ -347,12 +334,12 @@ guardada na CDN com `s-maxage`; estáticos ficam guardados "for the lifetime of 
 
 ## Encerramento do plano
 
-- [ ] Portão de fim de plano: `node .claude/scripts/portao.mjs --final`
-- [ ] `CHANGELOG.md` — entrada única da feature em `[Unreleased]`, para leitor não técnico, e a correção do 404 em "Corrigido"
-- [ ] `ref/DOC.md` (roteamento da Vercel, função de prévia, parâmetro `escola`) / `ref/PRD.md` (3.2 Mapa, 3.4 aviso de filtros, 3.8 Detalhe)
-- [ ] `.github/maintenance.yml` — se ficou algo com prazo previsível de revisão
-- [ ] Migrations pendentes de produção — não se aplica
-- [ ] Frontmatter → `status: concluido`; `git mv` deste arquivo para `ref/planos/concluidos/`
+- [x] Portão de fim de plano: `node .claude/scripts/portao.mjs --final`
+- [x] `CHANGELOG.md` — entrada única da feature em `[Unreleased]`, para leitor não técnico, e a correção do 404 em "Corrigido"
+- [x] `ref/DOC.md` (roteamento da Vercel, função de prévia, parâmetro `escola`) / `ref/PRD.md` (3.2 Mapa, 3.4 aviso de filtros, 3.8 Detalhe)
+- [x] `.github/maintenance.yml` — se ficou algo com prazo previsível de revisão
+- [x] Migrations pendentes de produção — não se aplica
+- [x] Frontmatter → `status: concluido`; `git mv` deste arquivo para `ref/planos/concluidos/`
 
 ## Diário de execução
 
@@ -391,3 +378,18 @@ mais rede caindo e variáveis ausentes). `middleware.ts` (`matcher: "/"`, `next(
 `@vercel/functions/middleware` (4.0.1; subcaminho para não puxar o resto do pacote, que pede Node ≥ 22). `vercel.json`
 com o fallback do 404; `tsconfig.app.json` inclui `middleware.ts`. Portão `--build` verde; metas do `dist/index.html`
 mantêm o formato que a troca espera. Diff da etapa fora de `src/`. Roteamento real só na Etapa 5.
+
+**2026-12-16 — Etapa 5 (aguardando WhatsApp).** Middleware aceito pela Vercel (sem `proxy_runtime_mismatch`, plano B
+não precisou). Preview da branch: `RefererNotAllowedMapError` (domínio fora da chave do Maps) → a pedido do usuário,
+`ver-no-mapa` foi para `origin/dev` e a linha de base virou a `main` (mesmo commit `79d8fa8` da `dev` antiga).
+`main` × `dev`: `/`, `?escola=00000000|abc|<INEP>`, `/remocao(/)`, `/api/campanha`, `/api/maintenance`, `version.json`,
+`sw.js`, manifest, asset, robots, favicon → mesmo status/tipo; `/lista`, `/favoritos`, `/lista?x=1`, `/qualquer`: 404 →
+200 HTML; `/assets/nao-existe.js` 404 nos dois. Prévia (UA WhatsApp e Chrome): só as 5 metas mudam, `Cache-Control`
+igual ao estático, asset do deploy corrente (2º push conferido). **Achado:** quem já tem o app recebe o `index.html`
+guardado pelo service worker — título padrão e pacote antigo até atualizar (previsto, item 4). Sem SW, foco no mapa ok.
+**Portão:** usuário colou o link da `dev` no WhatsApp — prévia com nome, bairro e ícone da escola (2026-12-16). Etapa 5 concluída.
+
+**2026-12-16 — Encerramento.** Portão `--final`: lint, tipos, testes, build verdes; e2e 86/87. A falha era anterior ao plano:
+`@navegacao` exigia 26 px livres sob a barra, que desceu para 12 px na 2.5.1 por decisão do usuário. A pedido dele, o teste
+passou a exigir 12 px (`e2e/navegacao.spec.ts`) e `--e2e navegacao` ficou verde. 1ª rodada com `ERR_CONNECTION_REFUSED` em massa:
+portão antigo rodando em paralelo na porta 8090. `maintenance.yml`: nada com prazo. Plano movido para `concluidos/`.

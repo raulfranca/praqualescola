@@ -29,15 +29,15 @@ test("no fim da Lista, a última escola fica inteira acima da barra @navegacao",
   }).toPass();
 });
 
-test("no mapa, a barra deixa livre a faixa de baixo, onde fica o logo do Google @navegacao", async ({ page }) => {
+test("no mapa, a barra flutua a 12 px da borda de baixo @navegacao", async ({ page }) => {
   await interceptarSupabase(page);
   await page.goto("/");
 
   const barra = page.getByRole("navigation").filter({ has: page.getByRole("button", { name: "Favoritos" }) });
   await expect(barra).toBeVisible();
   const caixa = (await barra.boundingBox())!;
-  // Logo e "Termos" do Google ocupam ~26 px no rodapé do mapa (termos de uso pedem que fiquem visíveis).
-  expect(844 - (caixa.y + caixa.height)).toBeGreaterThanOrEqual(26);
+  // Posição decidida na 2.5.1: perto da borda, mais espaço para o mapa.
+  expect(844 - (caixa.y + caixa.height)).toBeGreaterThanOrEqual(12);
 });
 
 test("tocar Favoritos na barra abre Favoritos e marca o item como ativo @navegacao", async ({ page }) => {

@@ -24,6 +24,8 @@ api/distancias.ts      Função de borda: distâncias pela Routes API, com cache
 api/campanha.ts        Campanha no ar com as vagas (GET público, cache de 30 s na borda; falha → {campanha:null})
 api/admin/             Painel: login (senha → token HMAC de 8 h), painel (resumo, modo forçado), google (Cloud Monitoring, calibrar), campanhas (listar, editar, arquivar)
 api/_lib/              Núcleo testável das funções (arquivo solto em api/ vira função na Vercel)
+middleware.ts          Routing Middleware da Vercel, só em `/`: prévia do link `/?escola=<INEP>` (núcleo em api/_lib/previa.ts)
+vercel.json            Só o fallback de rotas do app (ver seção 5)
 db/migrations/         SQL do schema praqualescola, aplicado à mão no Supabase "Dados" (não é pasta supabase/)
 db/campanhas/          Carga de cada campanha (CSV + SQL), o passo a passo (README.md) e o gerador gerar-carga.py; PDFs de origem em ref/documentos/<ano>/; apps-script/ (sincronia das turmas atribuídas, instalação no LEIAME.md)
 public/version.json    Título e subtítulo do aviso de nova versão
@@ -68,6 +70,9 @@ e2e/                   Testes de navegador (Playwright)
   - `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`: endereço e chave *publishable* do Supabase "Dados" da SME. A chave é pública por natureza; a proteção é o RLS de só leitura. Sem elas o app abre sem escolas.
   - **Só no servidor** (nunca com `VITE_`): `GOOGLE_ROUTES_API_KEY`, `SUPABASE_SECRET_KEY` (executa as funções `pqe_*`), `PQE_HASH_SECRET` (hash do IP), `PQE_ADMIN_PASSWORD` e `PQE_ADMIN_TOKEN_SECRET` (painel `/admin`), `GOOGLE_MONITORING_CREDENTIALS` (JSON de conta de serviço com "Monitoring Viewer") e `GOOGLE_CLOUD_PROJECT`. Sem as do painel, `/api/admin/*` responde 503. O Monitoring só dá contagem de requisições: a calibração estima unidades da Routes como requisições × escolas (teto, arredonda para cima) e `pqe_calibrar` nunca diminui o contador.
   - Em produção, todas ficam em *Vercel > Settings > Environment Variables*.
+- **Roteamento na Vercel:** na Vercel o arquivo estático vence os `rewrites` do `vercel.json`. Por isso:
+  - **Rotas do app** (`/lista`, `/favoritos`, qualquer caminho novo): o `vercel.json` manda para `/index.html` todo caminho **sem ponto** fora de `api/` e `remocao`. Rota nova do React funciona sem mexer nele. Caminho com ponto (arquivo, inclusive `/assets/*.js` de publicação antiga) segue 404, para nunca servir HTML no lugar de JS. Caminho desconhecido abre o app, que mostra a `NotFound`.
+  - **Endereço por escola** (`/?escola=<INEP>`): o app abre o mapa com a escola em foco (o endereço é a fonte da verdade do foco: `Index` deriva `escolaEmFoco` do parâmetro; sai do endereço quando o foco acaba ou o código não existe). Para a prévia do link (WhatsApp, redes), o `middleware.ts` roda antes do estático, só em `/`: com código de 8 dígitos, busca `/index.html`, lê a escola no Supabase "Dados" com a chave pública e troca título e descrição (5 metas, texto escapado), com o mesmo `Cache-Control` do estático (sem `s-maxage`, então nunca serve HTML de publicação antiga). Qualquer falha → página padrão. Não roda no Vite local nem no e2e: só se confere num preview publicado. Quem já tem o app instalado recebe o `index.html` guardado pelo service worker (título padrão), o que não afeta o foco no mapa.
 - **Modo manutenção:** Edge Config da Vercel com `isUnderMaintenance`, `title`, `message`. Localmente (`vite`) a rota `/api/maintenance` não existe e o app abre normalmente.
 - **Cache do PWA:** `version.json` em NetworkFirst (1 min); Google Maps em CacheFirst (1 ano); API REST do Supabase em NetworkFirst (`escolas-supabase`, 5 s de espera pela rede), que permite abrir sem conexão com as escolas da última visita.
 
