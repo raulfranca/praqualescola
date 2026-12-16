@@ -1,4 +1,5 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { SearchBar } from "@/components/SearchBar";
 import { ActionChips } from "@/components/ActionChips";
 import { MapView } from "@/components/MapView";
@@ -46,6 +47,20 @@ const Index = () => {
   } = useFilters();
   
   const { schools, loading } = useSchoolsData();
+  // Escola em foco ("Ver no mapa" ou link `/?escola=<código>`): o endereço é a fonte da verdade
+  const [searchParams, setSearchParams] = useSearchParams();
+  const codigoEmFoco = searchParams.get("escola");
+  const escolaEmFoco = useMemo(
+    () => (codigoEmFoco ? schools.find((s) => s.id === codigoEmFoco && !!s.lat && !!s.lng) ?? null : null),
+    [codigoEmFoco, schools],
+  );
+
+  // Código desconhecido (ou escola sem coordenada): abre o mapa normal e tira o parâmetro (só depois que as escolas chegaram)
+  useEffect(() => {
+    if (codigoEmFoco && schools.length > 0 && !escolaEmFoco) {
+      setSearchParams((p) => { p.delete("escola"); return p; }, { replace: true });
+    }
+  }, [codigoEmFoco, schools.length, escolaEmFoco, setSearchParams]);
   const { isActive: hasCampaign } = useCampaign();
   const { favorites, toggleFavorite } = useFavorites();
   const { homeLocation, setHome, clearHome, hasHome } = useHomeLocation();
@@ -229,10 +244,23 @@ const Index = () => {
     return filtered;
   }, [searchQuery, schoolsMatchingCriteria, hasDistances, maxDistanceFilter, maxDurationFilter, filterMetric]);
 
+  // Escola em foco escondida pelos filtros: entra no mapa mesmo assim, com pino igual aos demais
+  const focoAcrescentado = !!escolaEmFoco && !filteredSchools.some((s) => s.id === escolaEmFoco.id);
+  const escolasNoMapa = useMemo(() => {
+    if (!focoAcrescentado || !escolaEmFoco) return filteredSchools;
+    const comDistancia = schoolsWithDistances.find((s) => s.id === escolaEmFoco.id) ?? escolaEmFoco;
+    return [...filteredSchools, comDistancia];
+  }, [focoAcrescentado, escolaEmFoco, filteredSchools, schoolsWithDistances]);
+
+  const encerrarFoco = () => {
+    if (codigoEmFoco) setSearchParams((p) => { p.delete("escola"); return p; }, { replace: true });
+  };
+
   const handleSearchChange = (value: string) => {
     if (!searchQuery.trim() && value.trim()) {
       setRetomarEnquadramento((n) => n + 1);
     }
+    if (value !== searchQuery) encerrarFoco();
     setSearchQuery(value);
   };
 
@@ -240,9 +268,32 @@ const Index = () => {
     setRetomarEnquadramento((n) => n + 1);
   }, [selectedLevels, selectedManagement, showOnlyVacancies, maxDistanceFilter, maxDurationFilter, filterMetric]);
 
-  // Abrir os detalhes (busca, marcador ou escola próxima) enquadra a escola no mapa
+  // Mudar qualquer filtro encerra o foco. Comparação por assinatura (o efeito acima também roda na montagem)
+  const assinaturaFiltros = JSON.stringify([
+    selectedLevels, selectedManagement, showOnlyVacancies, maxDistanceFilter, maxDurationFilter, filterMetric,
+  ]);
+  const assinaturaNoFocoRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!codigoEmFoco) {
+      assinaturaNoFocoRef.current = null;
+    } else if (assinaturaNoFocoRef.current === null) {
+      assinaturaNoFocoRef.current = assinaturaFiltros;
+    } else if (assinaturaNoFocoRef.current !== assinaturaFiltros) {
+      setSearchParams((p) => { p.delete("escola"); return p; }, { replace: true });
+    }
+  }, [codigoEmFoco, assinaturaFiltros, setSearchParams]);
+
+  // Abrir os detalhes (busca, marcador ou escola próxima) enquadra a escola no mapa.
+  // Abrir outra escola encerra o foco; abrir a própria escola em foco, não
   const handleSelectSchool = (school: School) => {
+    if (school.id !== codigoEmFoco) encerrarFoco();
     setSelectedSchool(school);
+  };
+
+  // "Ver no mapa" no detalhe aberto pelo próprio mapa: fecha o detalhe e põe a escola em foco
+  const handleVerNoMapa = (school: School) => {
+    setSelectedSchool(null);
+    setSearchParams((p) => { p.set("escola", school.id); return p; }, { replace: true });
   };
 
   const handleFilterClick = () => {
@@ -300,7 +351,7 @@ const Index = () => {
           {/* Map View - Full Screen */}
           <div className="relative flex-1 w-full h-full" data-tour="area-mapa">
             <MapView
-              schools={filteredSchools}
+              schools={escolasNoMapa}
               favorites={favorites}
               onToggleFavorite={toggleFavorite}
               selectedSchool={selectedSchool}
@@ -308,6 +359,7 @@ const Index = () => {
               retomarEnquadramento={retomarEnquadramento}
               homeLocation={homeLocation}
               isActive={true}
+              escolaEmFoco={escolaEmFoco}
             />
           </div>
 
@@ -344,6 +396,7 @@ const Index = () => {
         homeLocation={homeLocation}
         schools={schools}
         onSelectSchool={handleSelectSchool}
+        onVerNoMapa={handleVerNoMapa}
       />
 
       {/* Filter Drawer */}
@@ -380,8 +433,9 @@ const Index = () => {
       {/* Filter Toast - Shows active filter count */}
       <FilterToast
         schoolCount={filteredSchools.length}
+        acrescentadas={focoAcrescentado ? 1 : 0}
         hasActiveFilters={
-          selectedLevels.length < 3 || 
+          selectedLevels.length < 3 ||
           selectedManagement.length < 2 ||
           (hasDistances && filterMetric === "distance" && maxDistanceFilter !== null && maxDistanceFilter < distanceRange.max) ||
           (hasDistances && filterMetric === "time" && maxDurationFilter !== null && maxDurationFilter < durationRange.max) ||

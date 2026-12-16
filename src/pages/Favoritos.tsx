@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { PrioritiesList } from "@/components/PrioritiesList";
 import { SchoolDetailModal } from "@/components/SchoolDetailModal";
 import { useSchoolsData } from "@/hooks/useSchoolsData";
@@ -11,6 +12,7 @@ import coruja from "../../design-system/assets/coruja.svg";
 import { trackPageView } from "@/lib/analytics";
 const Favoritos = () => {
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
+  const navigate = useNavigate();
   
   const {
     schools,
@@ -80,7 +82,10 @@ const Favoritos = () => {
         </>
       )}
 
-      {selectedSchool && <SchoolDetailModal school={selectedSchool} isFavorite={favorites.includes(selectedSchool.id)} onToggleFavorite={toggleFavorite} onClose={() => setSelectedSchool(null)} homeLocation={homeLocation} schools={schools} onSelectSchool={setSelectedSchool} />}
+      {selectedSchool && <SchoolDetailModal school={selectedSchool} isFavorite={favorites.includes(selectedSchool.id)} onToggleFavorite={toggleFavorite} onClose={() => setSelectedSchool(null)} homeLocation={homeLocation} schools={schools} onSelectSchool={setSelectedSchool} onVerNoMapa={school => {
+        setSelectedSchool(null);
+        navigate(`/?escola=${school.id}`);
+      }} />}
     </div>;
 };
 export default Favoritos;

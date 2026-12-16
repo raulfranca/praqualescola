@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { SchoolListCard } from "@/components/SchoolListCard";
 import { SchoolDetailModal } from "@/components/SchoolDetailModal";
 import { SearchBar } from "@/components/SearchBar";
@@ -22,6 +23,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 const Lista = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSchool, setSelectedSchool] = useState<School | null>(null);
+  const navigate = useNavigate();
   const [showHomeInput, setShowHomeInput] = useState(false);
   const [showFilterDrawer, setShowFilterDrawer] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("alphabetical");
@@ -337,6 +339,10 @@ const Lista = () => {
         homeLocation={homeLocation}
         schools={schools}
         onSelectSchool={setSelectedSchool}
+        onVerNoMapa={(school) => {
+          setSelectedSchool(null);
+          navigate(`/?escola=${school.id}`);
+        }}
       />
 
       <FilterDrawer

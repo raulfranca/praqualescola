@@ -1,5 +1,5 @@
 import { School } from "@/types/school";
-import { Star, MapPin, Phone, Building2, Car, Clock, School2, LogIn, Navigation } from "lucide-react";
+import { Star, MapPin, Phone, Building2, Car, Clock, School2, LogIn, Navigation, Map as MapIcon } from "lucide-react";
 import { SeloDesativado } from "@/components/SeloDesativado";
 import { Badge } from "@/components/ui/badge";
 import { HomeLocation } from "@/hooks/useHomeLocation";
@@ -25,6 +25,8 @@ interface SchoolDetailModalProps {
   schools: School[];
   /** Troca a escola exibida (link das escolas-sede). */
   onSelectSchool: (school: School) => void;
+  /** Fecha o detalhe e mostra a escola no mapa (`/?escola=<código>`). */
+  onVerNoMapa?: (school: School) => void;
 }
 export function SchoolDetailModal({
   school,
@@ -33,7 +35,8 @@ export function SchoolDetailModal({
   onClose,
   homeLocation,
   schools,
-  onSelectSchool
+  onSelectSchool,
+  onVerNoMapa
 }: SchoolDetailModalProps) {
   // Distância já calculada para a casa atual (lista/mapa); o detalhe nunca chama o Google.
   const distanceInfo = homeLocation && school ? distanciaSalva(school.id) : null;
@@ -221,7 +224,22 @@ export function SchoolDetailModal({
           <Star className={`w-4 h-4 sm:w-5 sm:h-5 ${isFavorite ? "fill-white" : ""}`} />
           <span className="whitespace-nowrap">{isFavorite ? "Remover dos Favoritos" : "Adicionar aos Favoritos"}</span>
         </Button>
-        
+
+        {onVerNoMapa && !!school.lat && !!school.lng && <Button
+            variant="outline"
+            onClick={() => {
+              trackEvent('view_on_map', {
+                school_id: school.id,
+                school_name: school.name
+              });
+              onVerNoMapa(school);
+            }}
+            className="flex items-center justify-center gap-2"
+          >
+            <MapIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="whitespace-nowrap">Ver no mapa</span>
+          </Button>}
+
         <Button onClick={handleGetDirections} className="flex items-center justify-center gap-2">
           <Navigation className="w-4 h-4 sm:w-5 sm:h-5" />
           <span className="whitespace-nowrap">Como Chegar?</span>

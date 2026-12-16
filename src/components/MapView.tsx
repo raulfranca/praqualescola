@@ -33,6 +33,8 @@ interface MapViewProps {
   retomarEnquadramento: number;
   homeLocation: HomeLocation | null;
   isActive?: boolean; // Whether the map tab is currently active
+  /** Escola aberta por "Ver no mapa" ou por `/?escola=`: enquadrada, sem abrir o detalhe */
+  escolaEmFoco?: School | null;
 }
 
 // Default to Pindamonhangaba center
@@ -70,7 +72,7 @@ const mapOptions = {
   ],
 };
 
-export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, onSchoolClick, retomarEnquadramento, homeLocation, isActive = true }: MapViewProps) {
+export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, onSchoolClick, retomarEnquadramento, homeLocation, isActive = true, escolaEmFoco = null }: MapViewProps) {
   const [currentZoom, setCurrentZoom] = useState(13);
   const mapRef = useRef<google.maps.Map | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -79,6 +81,11 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
   const enquadramentoManualRef = useRef(false);
   const fitBoundsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const schoolsRef = useRef(schools);
+  // Enquanto há escola em foco, o enquadramento automático não roda (nem os timers já agendados)
+  const focoRef = useRef<School | null>(escolaEmFoco);
+  focoRef.current = escolaEmFoco;
+  // O mapa só aceita panTo depois do onLoad; o foco pode chegar antes
+  const [mapaPronto, setMapaPronto] = useState(false);
 
   useEffect(() => {
     schoolsRef.current = schools;
@@ -117,6 +124,15 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
     mapRef.current.setZoom(Math.max(mapRef.current.getZoom() ?? 0, 16));
   }, [selectedSchool]);
 
+  // Escola em foco ("Ver no mapa" ou link `/?escola=`): mesmo enquadramento do detalhe
+  useEffect(() => {
+    if (!escolaEmFoco || !mapaPronto || !mapRef.current) return;
+    enquadramentoManualRef.current = true;
+    if (fitBoundsTimeoutRef.current) clearTimeout(fitBoundsTimeoutRef.current);
+    mapRef.current.panTo({ lat: escolaEmFoco.lat, lng: escolaEmFoco.lng });
+    mapRef.current.setZoom(Math.max(mapRef.current.getZoom() ?? 0, 16));
+  }, [escolaEmFoco, mapaPronto]);
+
   // Create stable school IDs string for comparison
   const schoolIdsString = useMemo(() => {
     return schools
@@ -128,7 +144,7 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
 
   // Fit bounds to visible SCHOOL markers only (excludes home location)
   const fitBoundsToMarkers = useCallback(() => {
-    if (!mapRef.current || !isLoaded || enquadramentoManualRef.current) return;
+    if (!mapRef.current || !isLoaded || enquadramentoManualRef.current || focoRef.current) return;
 
     const validSchools = schoolsRef.current.filter(s => s.lat && s.lng);
     
@@ -243,6 +259,9 @@ export function MapView({ schools, favorites, onToggleFavorite, selectedSchool, 
       onLoad={(map) => {
         mapRef.current = map;
         setIsLoaded(true);
+        setMapaPronto(true);
+        // Só em desenvolvimento: o e2e lê centro e zoom do mapa
+        if (import.meta.env.DEV) (window as unknown as { __mapaPqe?: google.maps.Map }).__mapaPqe = map;
         const div = map.getDiv();
         for (const evento of ["wheel", "touchmove", "dblclick"]) {
           div.addEventListener(evento, marcarEnquadramentoManual, { passive: true });

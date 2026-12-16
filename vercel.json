@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/:caminho((?!api/|remocao)[^.]*)", "destination": "/index.html" }]
+}
