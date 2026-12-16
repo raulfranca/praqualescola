@@ -41,5 +41,21 @@ agente; o painel `/admin` só edita nome, descrição, datas, o interruptor e o 
    avisar o usuário: desligar a anterior é decisão dele. O app passa a mostrar as vagas em até 1 minuto, sem
    publicar o app nem abrir o painel. Desligada, o usuário liga pelo painel quando quiser.
 
+## Atribuição: campanha com turmas
+
+Na atribuição, a lista diz **quais turmas** cada escola oferece, não só quantas vagas
+(`db/migrations/20261216_pqe_campanha_turmas.sql`). Cada tipo de atribuição (Sede, DESC…) é uma **campanha
+própria**. O `gerar-carga.py` não cobre esse formato: o agente extrai à mão. Modelo:
+`2026-12-16-atribuicao-2027.{csv,sql}`.
+
+- **Só entram as escolas com turma**; as demais aparecem "Sem vagas". `vagas` = número de turmas da escola.
+- **`turmas`** (`jsonb`): lista de `{"ano", "letra", "periodo", "tipo"}`. `ano` usa as chaves do app (`bercario`,
+  `infantil1`, `infantil2`, `pre1`, `pre2`, `ano1`…`ano5`, ver `src/lib/schoolTags.ts`); `periodo` é `manha` ou
+  `tarde` ("Integral" é descartado); `tipo` é `sede` ou `desc`.
+- **CSV:** uma linha por turma — `nome_na_fonte;codigo_inep;ano;letra;periodo;tipo`.
+- **Conferir:** número de turmas e de escolas contra o documento:
+  `select count(*), sum(vagas), sum(jsonb_array_length(turmas)) from praqualescola.campanha_vagas where campanha = '<id>';`
+- Com turmas, o app troca a contagem de vagas pela tabela de turmas e esconde as etiquetas de salas.
+
 > Pelo MCP do Supabase, `delete` cai numa confirmação que é recusada sozinha; por isso o `.sql` gerado não
 > usa `delete`. Escola que saiu da lista numa recarga continua no banco: apagar à mão no SQL Editor.

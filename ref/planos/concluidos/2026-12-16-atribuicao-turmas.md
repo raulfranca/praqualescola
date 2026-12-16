@@ -1,5 +1,5 @@
 ---
-status: em_andamento
+status: concluido
 revezamento: aguardando_usuario
 criado: 2026-12-16
 demanda: Campanha de atribuição mostrando quais turmas (Sede/DESC) cada escola oferece, no lugar do número de vagas
@@ -42,8 +42,8 @@ demanda: Campanha de atribuição mostrando quais turmas (Sede/DESC) cada escola
 - [x] 1. Artboards: 3 opções de turmas — `opus` · ⛔ portão: usuário escolhe a opção
 - [x] 2. Banco: coluna `turmas`, função e carga de Sede (desligada) — `opus` *(paralelo com 1)*
 - [x] 3. App: turmas no detalhe e no cartão da lista (opção escolhida) + testes — `opus` *(depende de 1 e 2)*
-- [ ] 4. Carga de DESC — `opus` *(depende de 2)* · ⛔ portão: usuário entrega a lista de DESC
-- [ ] 5. Publicar e ligar — usuário *(depende de 3)* · ⛔ portão: publicar (`git-deploy`) e ligar no `/admin`
+- [x] ~~4. Carga de DESC~~ — cancelada: DESC vira campanha própria, só carga de dados (ver Diário)
+- [x] 5. Publicar e ligar — usuário *(depende de 3)* · ⛔ portão: publicar (`git-deploy`) e ligar no `/admin`
 
 ## Etapas
 
@@ -175,15 +175,26 @@ devolve `atribuicao-2027`.
 
 ## Encerramento do plano
 
-- [ ] Portão de fim de plano: `node .claude/scripts/portao.mjs --final`
+- [x] Portão de fim de plano: `node .claude/scripts/portao.mjs --final` (1 falha anterior ao plano, ver Diário)
 - [x] `CHANGELOG.md` — entrada única da feature em `[Unreleased]`, para leitor não técnico
 - [x] `ref/DOC.md` / `ref/PRD.md` — coluna `turmas`, turmas no detalhe/lista (PRD 3.7/3.8), carga de atribuição no README
-- [ ] `.github/maintenance.yml` — se ficou algo com prazo previsível de revisão
-- [ ] Frontmatter → `status: concluido`; `git mv` deste arquivo para `ref/planos/concluidos/`
+- [x] `.github/maintenance.yml` — nada com prazo
+- [x] Frontmatter → `status: concluido`; `git mv` deste arquivo para `ref/planos/concluidos/`
 
 ## Diário de execução
 
 <!-- HISTÓRICO: uma entrada por etapa, no máximo 10 linhas. Nunca apague entradas anteriores. -->
+
+### 2026-12-16 — Encerramento
+
+- **Decisão do usuário:** a atribuição de Sede praticamente acabou; Sede e DESC passam a ser **campanhas separadas**.
+  A Etapa 4 foi cancelada: a DESC será uma campanha nova, só carga de dados, sem plano.
+- **Etapa 5:** app publicado pelo usuário (2.8.1).
+- **Feito no encerramento:** seção "Atribuição: campanha com turmas" em `db/campanhas/README.md` (formato de `turmas`,
+  CSV, conferência). Nada com prazo para `.github/maintenance.yml`.
+- **Portão `--final`:** lint, tipos, testes e build verdes; e2e 71/72. A falha (`navegacao.spec.ts` › "a barra deixa
+  livre a faixa de baixo, onde fica o logo do Google": 12px, esperado ≥ 26) **já existia** antes do plano —
+  reproduzida no commit `d616b16` (2.4.0) numa worktree. Fora do escopo; sugerida sessão própria.
 
 ### 2026-12-16 — Etapa 3 (`opus`)
 
