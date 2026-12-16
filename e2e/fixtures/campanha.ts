@@ -35,6 +35,23 @@ export const CAMPANHA_ATRIBUICAO: CampanhaNoAr = {
   total_vagas: 3,
 };
 
+// A mesma atribuição, sincronizada com a planilha às 10h42: o 1º ano A do Jonas e a única turma do Aníbal já têm
+// professor. `vagas` conta só as livres (como o banco): Jonas 1, Aníbal some.
+export const CAMPANHA_ATRIBUICAO_AO_VIVO: CampanhaNoAr = {
+  ...CAMPANHA_ATRIBUICAO,
+  sincronizada_em: "2026-12-16T13:42:00Z",
+  vagas: { "35010839": 1 },
+  turmas: {
+    "35010839": [
+      { ano: "ano1", letra: "A", periodo: "manha", tipo: "desc", atribuida: true },
+      { ano: "pre1", letra: "G", periodo: "tarde", tipo: "sede", atribuida: false },
+    ],
+    "35191644": [{ ano: "pre2", letra: "C", periodo: "tarde", tipo: "sede", atribuida: true }],
+  },
+  escolas_com_vaga: 1,
+  total_vagas: 1,
+};
+
 /** O professor já fechou o aviso de abertura desta campanha numa visita anterior. */
 export const avisoJaVisto = (page: Page, id = CAMPANHA_EXEMPLO.id) =>
   page.addInitScript((id) => localStorage.setItem(`dismissed_campaign_${id}`, "true"), id);

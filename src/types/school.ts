@@ -17,6 +17,8 @@ export interface Turma {
   letra: string;
   periodo: "manha" | "tarde";
   tipo: "sede" | "desc";
+  /** Já tem professor, conforme a planilha da Secretaria. */
+  atribuida?: boolean;
 }
 
 export interface School {

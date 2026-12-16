@@ -5,7 +5,8 @@ export const config = {
   runtime: "edge",
 };
 
-const CACHE = "public, s-maxage=60, stale-while-revalidate=300";
+// Curto: na atribuição ao vivo o app rebusca a cada minuto e o atraso total aceito é ~2 min.
+const CACHE = "public, s-maxage=30, stale-while-revalidate=30";
 
 const resposta = (campanha: CampanhaNoAr | null) => {
   const r = json({ campanha });

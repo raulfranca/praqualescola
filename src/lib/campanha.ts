@@ -10,6 +10,8 @@ export interface CampanhaNoAr {
   inicio: string;
   fim: string;
   fonte: string | null;
+  /** Última sincronização com a planilha da Secretaria (atribuição ao vivo); ausente ou nulo sem sincronia. */
+  sincronizada_em?: string | null;
   vagas: Record<string, number>;
   turmas?: Record<string, Turma[]>;
   escolas_com_vaga: number;
@@ -58,6 +60,28 @@ const partesBrasilia = (iso: string) => {
   const v = (t: string) => p.find((x) => x.type === t)?.value ?? "";
   return { dia: v("day"), mes: v("month"), hora: Number(v("hour")), minuto: v("minute") };
 };
+
+/** Quantas turmas ainda estão livres (sem professor, conforme a planilha) e quantas há. */
+export function contarLivres(turmas: Turma[]): { livres: number; total: number } {
+  return { livres: turmas.filter((t) => !t.atribuida).length, total: turmas.length };
+}
+
+/** Soma `contarLivres` sobre todas as escolas da campanha. */
+export function contarLivresCampanha(campanha: CampanhaNoAr | null): { livres: number; total: number } {
+  return Object.values(campanha?.turmas ?? {}).reduce(
+    (acc, turmas) => {
+      const c = contarLivres(turmas);
+      return { livres: acc.livres + c.livres, total: acc.total + c.total };
+    },
+    { livres: 0, total: 0 },
+  );
+}
+
+/** Hora em Brasília, curta e sempre com minutos: "10h42", "9h05". */
+export function horaBrasilia(iso: string): string {
+  const { hora, minuto } = partesBrasilia(iso);
+  return `${hora}h${minuto}`;
+}
 
 /** Fim da campanha no horário de Brasília, por extenso: "13 de novembro, às 7h" (ou "às 7h30"). */
 export function fimPorExtenso(iso: string): string {

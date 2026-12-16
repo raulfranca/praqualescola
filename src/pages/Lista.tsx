@@ -12,7 +12,9 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useHomeLocation } from "@/hooks/useHomeLocation";
 import { useSchoolDistances } from "@/hooks/useSchoolDistances";
 import { useCampaign } from "@/contexts/CampaignContext";
-import { filtroVagasAtivo, temVaga } from "@/lib/campanha";
+import { contarLivresCampanha, emAtribuicao, filtroVagasAtivo, horaBrasilia, temVaga } from "@/lib/campanha";
+import { RefreshCw } from "lucide-react";
+import coruja from "../../design-system/assets/coruja.svg";
 import { useFilters } from "@/contexts/FilterContext";
 import { School } from "@/types/school";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -43,7 +45,7 @@ const Lista = () => {
   const { schools, loading } = useSchoolsData();
   const { favorites, toggleFavorite } = useFavorites();
   const { homeLocation, setHome, clearHome, hasHome } = useHomeLocation();
-  const { isActive: hasCampaign } = useCampaign();
+  const { isActive: hasCampaign, campanha } = useCampaign();
 
   const {
     schoolsWithDistances,
@@ -248,6 +250,31 @@ const Lista = () => {
               onSortChange={setSortBy}
               hasCampaign={hasCampaign}
             />
+            {/* Atribuição ao vivo: quantas turmas ainda estão livres, conforme a planilha da Secretaria. */}
+            {campanha?.sincronizada_em && emAtribuicao(campanha) && (() => {
+              const { livres, total } = contarLivresCampanha(campanha);
+              return (
+                <div
+                  data-testid="resumo-atribuicao"
+                  className="flex items-center gap-2.5 rounded-xl bg-info-bg py-3 pl-2 pr-3.5 text-info-fg"
+                >
+                  <img src={coruja} alt="" aria-hidden="true" className="h-[34px] w-[34px] flex-none" />
+                  <p className="flex min-w-0 flex-col text-[13px] leading-snug">
+                    <strong className="text-sm font-semibold">{campanha.nome}</strong>
+                    <span>
+                      <strong>
+                        {livres} de {total}
+                      </strong>{" "}
+                      ainda {livres === 1 ? "livre" : "livres"}.
+                    </span>
+                    <span className="flex items-center gap-1 text-xs">
+                      <RefreshCw className="h-3 w-3" aria-hidden />
+                      Atualizado às {horaBrasilia(campanha.sincronizada_em)}
+                    </span>
+                  </p>
+                </div>
+              );
+            })()}
           </div>
 
           {/* School List */}

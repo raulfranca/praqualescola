@@ -2,7 +2,7 @@ import { Star, MapPin, Clock } from "lucide-react";
 import { School } from "@/types/school";
 import { getSchoolLevelTags } from "@/lib/schoolTags";
 import { emAtribuicao } from "@/lib/campanha";
-import { TabelaTurmas } from "@/components/TabelaTurmas";
+import { ContagemLivres, TabelaTurmas } from "@/components/TabelaTurmas";
 import { useCampaign } from "@/contexts/CampaignContext";
 import { cn } from "@/lib/utils";
 import { SeloDesativado } from "@/components/SeloDesativado";
@@ -59,8 +59,10 @@ export function SchoolListCard({
             <span className="text-xs text-muted-foreground" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>
               {campanha.nome}
             </span>
-            {/* Na atribuição, a tabela abaixo já diz quais turmas há: a contagem de vagas sai. */}
-            {!(atribuicao && school.turmas) && <span
+            {/* Na atribuição, conta as turmas livres em vez das vagas. */}
+            {atribuicao && school.turmas ? (
+              <ContagemLivres turmas={school.turmas} className="text-xs px-1.5 py-0.5" />
+            ) : <span
               className={cn(
                 "text-xs font-medium px-1.5 py-0.5 rounded flex-shrink-0",
                 school.vacancies && school.vacancies > 0 ? "bg-sucesso-bg text-sucesso-fg" : "bg-muted text-muted-foreground"

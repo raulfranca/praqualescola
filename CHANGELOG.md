@@ -4,6 +4,17 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [2.9.0] - 2026-12-16 - Atribuição: esquema provisório para acompanhar em tempo real
+
+### Adicionado
+
+- Turmas de substituição (DESC) da atribuição de classes de 16/12/2026: 154 turmas em 59 escolas, tiradas da planilha da Secretaria. Ficam disponíveis até as 19h de 16/12, assim que o administrador ligar a lista no painel.
+- Turmas já escolhidas aparecem riscadas, ao vivo: a planilha da Secretaria é lida a cada minuto (só escola, turma e se foi atribuída; nunca o nome nem a matrícula do professor, e sem nenhuma permissão de alterar a planilha). Cada turma mostra o selo "LIVRE" ou "ATRIBUÍDA", cada escola mostra quantas ainda estão livres ("3 de 5 livres"), a Lista mostra o total de turmas livres na rede e a hora da última atualização, e o app se atualiza sozinho a cada minuto com a tela aberta.
+
+### Alterado
+
+- Durante a atribuição, o número de vagas (marcador do mapa, filtro "Só com vagas" e ordenação) passa a contar só as turmas ainda livres: escola sem turma livre sai do filtro.
+
 ## [2.8.1] - 2026-12-16 - Campanha de atribuição: foco nas vagas
 
 ### Alterado

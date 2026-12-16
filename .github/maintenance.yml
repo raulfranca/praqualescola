@@ -32,3 +32,10 @@ items:
     due: 2027-10-01
     alert_days: 30
     acao: Hoje são 839 turmas (só 2027) num único GET em src/lib/escolasSupabase.ts. Quando a SME publicar o ano letivo seguinte junto, passa de 1000 e as turmas vêm cortadas sem erro. Antes disso, filtrar por ano_letivo na consulta ou paginar (header Range), e conferir a contagem com a view turmas_por_etapa.
+
+  - id: desligar-sincronia-atribuicao-desc
+    titulo: Desligar o Apps Script da atribuição DESC e apagar a senha da sincronia
+    due: 2026-12-18
+    alert_days: 2
+    link: db/campanhas/apps-script/LEIAME.md
+    acao: Rodar desinstalar() no Apps Script (ou apagar o projeto no Drive do dono) e `delete from praqualescola.campanha_sincronia where campanha = 'atribuicao-desc-2027'`. A função já recusa depois do fim da campanha e o script apaga os gatilhos sozinho; isto é a limpeza final.

@@ -7,6 +7,8 @@ export interface Turma {
   letra: string;
   periodo: "manha" | "tarde";
   tipo: "sede" | "desc";
+  /** Já tem professor, conforme a planilha da Secretaria (sincronizada por `pqe_campanha_sincronizar`). */
+  atribuida?: boolean;
 }
 
 /** A campanha no ar, como `pqe_campanha_no_ar()` devolve. `vagas` traz só as escolas com vaga (> 0);
@@ -18,6 +20,8 @@ export interface CampanhaNoAr {
   inicio: string;
   fim: string;
   fonte: string | null;
+  /** Última sincronização com a planilha da Secretaria (atribuição ao vivo); ausente ou nulo sem sincronia. */
+  sincronizada_em?: string | null;
   vagas: Record<string, number>;
   turmas?: Record<string, Turma[]>;
   escolas_com_vaga: number;

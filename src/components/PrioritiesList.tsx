@@ -78,7 +78,7 @@ function SortableSchoolItem({
           {/* Na atribuição, a tabela de turmas ocupa o lugar da contagem de vagas. */}
           {atribuicao && school.turmas ? (
             <div className="mb-2">
-              <TabelaTurmas turmas={school.turmas} />
+              <TabelaTurmas turmas={school.turmas} curta />
             </div>
           ) : isCampaignActive && (
             <div className="mb-2">

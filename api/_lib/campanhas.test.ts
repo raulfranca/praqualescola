@@ -90,7 +90,7 @@ describe("GET /api/campanha", () => {
     const r = await get();
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ campanha: NO_AR });
-    expect(r.headers.get("Cache-Control")).toBe("public, s-maxage=60, stale-while-revalidate=300");
+    expect(r.headers.get("Cache-Control")).toBe("public, s-maxage=30, stale-while-revalidate=30");
   });
 
   it("nenhuma no ar → { campanha: null }", async () => {
@@ -103,7 +103,7 @@ describe("GET /api/campanha", () => {
     const r = await get();
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ campanha: null });
-    expect(r.headers.get("Cache-Control")).toContain("s-maxage=60");
+    expect(r.headers.get("Cache-Control")).toContain("s-maxage=30");
     expect(console.error).toHaveBeenCalled();
   });
 

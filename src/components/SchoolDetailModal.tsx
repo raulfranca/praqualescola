@@ -7,8 +7,8 @@ import { distanciaSalva } from "@/hooks/useSchoolDistances";
 import { formatarDistancia, formatarDuracao } from "@/lib/distanceCalculator";
 import { SeloAproximado } from "@/components/SeloAproximado";
 import { getSchoolLevelTags } from "@/lib/schoolTags";
-import { emAtribuicao } from "@/lib/campanha";
-import { TabelaTurmas } from "@/components/TabelaTurmas";
+import { emAtribuicao, horaBrasilia } from "@/lib/campanha";
+import { ContagemLivres, TabelaTurmas } from "@/components/TabelaTurmas";
 import { useCampaign } from "@/contexts/CampaignContext";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -89,8 +89,10 @@ export function SchoolDetailModal({
           <LogIn className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
           <div className="flex-1">
             <p className="text-sm font-medium text-muted-foreground">{campanha.nome}</p>
-            {/* Na atribuição, a tabela já diz quais turmas há: a contagem de vagas sai. */}
-            {!(emAtribuicao(campanha) && school.turmas) && <div className="mt-1">
+            {/* Na atribuição, conta as turmas livres em vez das vagas. */}
+            {emAtribuicao(campanha) && school.turmas ? <div className="mt-1">
+                <ContagemLivres turmas={school.turmas} className="text-xs px-2.5 py-0.5 font-semibold" />
+              </div> : <div className="mt-1">
               {school.vacancies && school.vacancies > 0 ? (
                 <Badge className="bg-sucesso-bg text-sucesso-fg border-0 px-2.5 py-0.5 font-semibold">
                   {school.vacancies === 1 ? "1 vaga" : `${school.vacancies} vagas`}
@@ -103,6 +105,9 @@ export function SchoolDetailModal({
             </div>}
             {emAtribuicao(campanha) && school.turmas && <div className="mt-2">
                 <TabelaTurmas turmas={school.turmas} grande />
+                {campanha.sincronizada_em && <p className="mt-1.5 text-xs text-muted-foreground" data-testid="atualizado-planilha">
+                    Conforme a planilha da Secretaria, atualizado às {horaBrasilia(campanha.sincronizada_em)}
+                  </p>}
               </div>}
           </div>
         </div>}

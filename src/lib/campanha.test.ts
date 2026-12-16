@@ -3,12 +3,15 @@ import type { AnoTurma, School, Turma } from "@/types/school";
 import { nivelDoAno, ordenarTurmas, rotuloAno } from "./schoolTags";
 import {
   aplicarVagas,
+  contarLivres,
+  contarLivresCampanha,
   dataHoraCurta,
   deCampoBrasilia,
   emAtribuicao,
   filtroVagasAtivo,
   fimCurto,
   fimPorExtenso,
+  horaBrasilia,
   lerCampanha,
   paraCampoBrasilia,
   temVaga,
@@ -27,6 +30,23 @@ describe("datas do painel no horário de Brasília", () => {
     expect(Date.parse(deCampoBrasilia("2026-11-12T06:00")!)).toBe(Date.parse("2026-11-12T09:00:00Z"));
     expect(deCampoBrasilia("")).toBeNull();
     expect(deCampoBrasilia("2026-13-40T99:00")).toBeNull();
+  });
+});
+
+describe("turmas livres (atribuição ao vivo)", () => {
+  const t = (atribuida?: boolean): Turma => ({ ano: "ano1", letra: "A", periodo: "manha", tipo: "desc", atribuida });
+  it("conta livres e total", () => {
+    expect(contarLivres([t(true), t()])).toEqual({ livres: 1, total: 2 });
+    expect(contarLivres([])).toEqual({ livres: 0, total: 0 });
+  });
+  it("soma sobre a campanha", () => {
+    const c = { turmas: { a: [t(true), t()], b: [t(false)] } } as unknown as CampanhaNoAr;
+    expect(contarLivresCampanha(c)).toEqual({ livres: 2, total: 3 });
+    expect(contarLivresCampanha(null)).toEqual({ livres: 0, total: 0 });
+  });
+  it("hora em Brasília com minutos", () => {
+    expect(horaBrasilia("2026-12-16T13:42:00Z")).toBe("10h42");
+    expect(horaBrasilia("2026-12-16T12:05:00Z")).toBe("9h05");
   });
 });
 
